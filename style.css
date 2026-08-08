@@ -1,0 +1,336 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body {
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: #171717;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+}
+
+
+/* =========================
+   MOBILE FRAME
+========================= */
+
+.mobile-frame {
+    position: relative;
+
+    width: min(100%, 390px);
+
+    /*
+       يحافظ على شكل الهاتف
+       بدون أن يكبر خارج الشاشة
+    */
+    aspect-ratio: 390 / 844;
+
+    max-height: calc(100dvh - 40px);
+
+    border-radius: clamp(28px, 7vw, 42px);
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.45);
+}
+
+
+/* =========================
+   VIDEO
+========================= */
+
+.background-video {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    z-index: -2;
+}
+
+
+/* =========================
+   VIDEO OVERLAY
+========================= */
+
+.video-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    /*
+       تدرج خفيف حتى يبقى الفيديو
+       واضح لكن لا يزعج النص
+    */
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.12) 0%,
+            rgba(0, 0, 0, 0.02) 35%,
+            rgba(0, 0, 0, 0.20) 100%
+        );
+}
+
+
+/* =========================
+   CONTENT
+========================= */
+
+.content {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    padding:
+        clamp(40px, 8vh, 65px)
+        clamp(18px, 5vw, 26px)
+        clamp(24px, 5vh, 42px);
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    text-align: center;
+
+    color: #111;
+}
+
+.location {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: 3px;
+
+    opacity: 0.65;
+}
+
+
+.header h1 {
+    margin: 0;
+
+    font-size: clamp(25px, 7vw, 30px);
+
+    font-weight: 500;
+
+    letter-spacing: clamp(4px, 1.5vw, 7px);
+
+    line-height: 1.1;
+}
+
+
+.subtitle {
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
+
+    opacity: 0.55;
+}
+
+
+/* =========================
+   CARDS CONTAINER
+========================= */
+
+.cards-container {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: clamp(8px, 2.5vw, 14px);
+}
+
+
+/* =========================
+   GLASS CARD
+========================= */
+
+.glass-card {
+
+    position: relative;
+
+    /*
+       responsive height
+    */
+    height: clamp(145px, 24vh, 200px);
+
+    border-radius:
+        clamp(30px, 8vw, 48px);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.25),
+            rgba(255, 255, 255, 0.10)
+        );
+
+    border:
+        1px solid rgba(255, 255, 255, 0.30);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 8px 25px rgba(0, 0, 0, 0.08);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+
+/* =========================
+   CARD HOVER
+========================= */
+
+.glass-card:hover {
+
+    transform: translateY(-6px);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.32),
+            rgba(255, 255, 255, 0.14)
+        );
+}
+
+
+/* =========================
+   CARD NUMBER
+========================= */
+
+.card-number {
+
+    position: absolute;
+
+    top: 18px;
+    left: 20px;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: rgba(0, 0, 0, 0.45);
+}
+
+
+/* =========================
+   SMALL PHONES
+========================= */
+
+@media (max-width: 380px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .mobile-frame {
+        width: 100%;
+    }
+
+    .content {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .cards-container {
+        gap: 7px;
+    }
+
+    .glass-card {
+        height: 145px;
+    }
+}
+
+
+/* =========================
+   VERY SHORT SCREENS
+========================= */
+
+@media (max-height: 700px) {
+
+    .content {
+        padding-top: 30px;
+        padding-bottom: 25px;
+    }
+
+    .glass-card {
+        height: 130px;
+    }
+}
+
+
+/* =========================
+   DESKTOP
+========================= */
+
+@media (min-width: 768px) {
+
+    body {
+        padding: 30px;
+    }
+
+    .mobile-frame {
+        width: 390px;
+    }
+}
